@@ -15,10 +15,14 @@ LAPS=${2:-$([ "$MODE" = "stability" ] && echo 10 || echo 1)}
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
+export PYTHONPATH="/home/admin1/autodrive_ws/venv/lib/python3.10/site-packages:$PYTHONPATH"
 source /opt/ros/humble/setup.bash
-if [ -f "/home/rahman/autodrive_ws/install/setup.bash" ]; then
-    source /home/rahman/autodrive_ws/install/setup.bash
+if [ -f "/home/admin1/autodrive_ws/install/setup.bash" ]; then
+    source /home/admin1/autodrive_ws/install/setup.bash
 fi
+
+pkill -9 -f "[t]wo_car_bridge.py" 2>/dev/null || true
+pkill -x "Track1_TwoCar_Sim.x86_64" 2>/dev/null || true
 
 if ! pgrep -f "[a]utodrive_incoming_bridge" > /dev/null; then
     echo "Starting ROS 2 AutoDRIVE Bridge..."
@@ -28,7 +32,7 @@ fi
 
 if ! pgrep -x "Track1_Sim.x86_64" > /dev/null; then
     echo "Starting Track 1 Simulator..."
-    "/home/rahman/Downloads/Track1_Sim/Track1_Sim.x86_64" > /tmp/track1_sim.log 2>&1 &
+    "/home/admin1/Documents/Drive Simulator Environment Installation/Track1_Complete/Track1_Sim/Track1_Sim.x86_64" > /tmp/track1_sim.log 2>&1 &
     sleep 5
 fi
 

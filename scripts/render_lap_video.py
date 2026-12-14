@@ -139,7 +139,7 @@ def main():
 
         lines = [
             f'TRACK 1 — F1TENTH TELEMETRY',
-            f'Rahman Muhammad Masiur',
+            f'NEBIR (Nevir Nafiz Molla)',
             f'===========================',
             f'Sim Time : {t:6.1f} s ({speedup:.1f}x)',
             f'Position : ({cx:5.2f}, {cy:5.2f}) m',

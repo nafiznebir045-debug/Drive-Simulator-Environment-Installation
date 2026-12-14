@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 One-Simulator Two-Car Race Controller (Track 1)
-Author: Rahman Muhammad Masiur
+Author: NEBIR (Nevir Nafiz Molla)
 
 Scenario (all inside ONE AutoDRIVE simulator instance, Track1_TwoCar_Sim):
   PHASE 1  SOLO : Car 1 drives `solo_laps` (default 10) laps alone while Car 2 is parked above the grid.
@@ -42,17 +42,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import two_car_common as common  # noqa: E402
 
 PROFILES = {
-    'stability': dict(base=2.6, vmin=1.4, la_min=0.90, la_max=1.55, max_thr=0.110, ff=0.022, kp=0.032, ki=0.010),
-    'fast': dict(base=3.6, vmin=1.7, la_min=1.05, la_max=1.85, max_thr=0.160, ff=0.024, kp=0.038, ki=0.012),
+    'stability': dict(base=2.4, vmin=1.3, la_min=0.90, la_max=1.55, max_thr=0.105, ff=0.022, kp=0.032, ki=0.010),
+    'fast': dict(base=3.1, vmin=1.5, la_min=1.00, la_max=1.75, max_thr=0.135, ff=0.023, kp=0.036, ki=0.011),
 }
 
 WHEELBASE = 0.324
 MAX_STEER = 0.5236
 SEARCH_WINDOW = 40
 
-WALL_MARGIN = 0.30      # keep car center at least this far from a wall while offset [m]
-SEPARATION = 0.50       # required lateral separation between car centers while side by side [m]
-MAX_PASS_OFFSET = 0.34  # max lateral offset of the passing car [m]
+WALL_MARGIN = 0.42      # keep car center at least this far from a wall while offset [m]
+SEPARATION = 0.48       # required lateral separation between car centers while side by side [m]
+MAX_PASS_OFFSET = 0.28  # max lateral offset of the passing car [m]
 INTERACT_RANGE = 4.5    # along-track distance at which cars start coordinating [m]
 OFFSET_RATE = 0.8       # lateral offset slew rate [m/s]
 
@@ -401,10 +401,16 @@ class RaceNode(Node):
 
         if self.phase == 'WAIT':
             if c1.ready() and c2.ready():
-                self.log['solo']['start_unix'] = time.time()
-                self.phase = 'SOLO'
-                c1.reset_run()
-                self.get_logger().info('=== PHASE 1: SOLO — Car 1 driving alone ===')
+                if self.solo_laps <= 0:
+                    self.phase = 'GRID'
+                    self.phase_t0 = now
+                    self.log['events'].append({'t_unix': time.time(), 'event': 'grid_placement_start'})
+                    self.get_logger().info('=== PHASE 2: GRID — placing both cars side by side ===')
+                else:
+                    self.log['solo']['start_unix'] = time.time()
+                    self.phase = 'SOLO'
+                    c1.reset_run()
+                    self.get_logger().info('=== PHASE 1: SOLO — Car 1 driving alone ===')
             return
 
         if self.phase == 'SOLO':

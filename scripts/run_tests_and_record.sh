@@ -10,8 +10,8 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 BAG_DIR="$PROJECT_DIR/rosbags/${MODE}_$(date +%Y%m%d_%H%M%S)"
 
 source /opt/ros/humble/setup.bash
-if [ -f "/home/rahman/autodrive_ws/install/setup.bash" ]; then
-    source /home/rahman/autodrive_ws/install/setup.bash
+if [ -f "/home/admin1/autodrive_ws/install/setup.bash" ]; then
+    source /home/admin1/autodrive_ws/install/setup.bash
 fi
 
 echo "=========================================="
@@ -35,7 +35,7 @@ PLAYER_PID=$!
 trap "kill $PLAYER_PID $BAG_PID 2>/dev/null || true" EXIT
 
 sleep 1
-python3 "$PROJECT_DIR/controller/rahman_lap_controller.py" "$MODE" "$LAPS"
+python3 "$PROJECT_DIR/controller/nebir_lap_controller.py" "$MODE" "$LAPS"
 
 kill $PLAYER_PID $BAG_PID 2>/dev/null || true
 echo "Done! Rosbag saved at $BAG_DIR"

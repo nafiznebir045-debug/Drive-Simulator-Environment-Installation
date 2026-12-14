@@ -149,7 +149,7 @@ def main():
         rclpy.spin_once(node, timeout_sec=0.05)
     node._stop()
 
-    out_csv = '/home/rahman/leon/final_project/waypoints/track1_mapping_ips.csv'
+    out_csv = '/home/nebir/leon/final_project/waypoints/track1_mapping_ips.csv'
     os.makedirs(os.path.dirname(out_csv), exist_ok=True)
     with open(out_csv, 'w', newline='') as f:
         w = csv.writer(f)

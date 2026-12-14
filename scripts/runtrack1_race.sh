@@ -9,7 +9,7 @@
 #   runtrack1_race            -> 10 solo laps, then 10 race laps
 #   runtrack1_race 1 3        -> quick test: 1 solo lap, 3 race laps
 
-SOLO=${1:-10}
+SOLO=${1:-0}
 RACE=${2:-10}
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
@@ -17,8 +17,9 @@ STAMP=$(date +%Y%m%d_%H%M%S)
 BAG_DIR="$PROJECT_DIR/rosbags/two_car_race_$STAMP"
 SUMMARY="$PROJECT_DIR/docs/two_car_race_summary.json"
 
+export PYTHONPATH="/home/admin1/autodrive_ws/venv/lib/python3.10/site-packages:$PYTHONPATH"
 source /opt/ros/humble/setup.bash
-[ -f /home/rahman/autodrive_ws/install/setup.bash ] && source /home/rahman/autodrive_ws/install/setup.bash
+[ -f /home/admin1/autodrive_ws/install/setup.bash ] && source /home/admin1/autodrive_ws/install/setup.bash
 
 pkill -x "Track1_Sim.x86_64" 2>/dev/null
 pkill -x "Track1_TwoCar_Sim.x86_64" 2>/dev/null
@@ -40,11 +41,11 @@ echo " ONE simulator, TWO cars | solo laps: $SOLO | race laps: $RACE"
 echo " Rosbag: $BAG_DIR"
 echo "=============================================================="
 
-/home/rahman/autodrive_ws/venv/bin/python "$PROJECT_DIR/bridge/two_car_bridge.py" > /tmp/two_car_bridge.log 2>&1 &
+/home/admin1/autodrive_ws/venv/bin/python "$PROJECT_DIR/bridge/two_car_bridge.py" > /tmp/two_car_bridge.log 2>&1 &
 PIDS+=($!)
 sleep 3
 
-/home/rahman/Downloads/Track1_TwoCar_Sim/Track1_TwoCar_Sim.x86_64 > /tmp/track1_twocar_sim.log 2>&1 &
+"/home/admin1/Documents/Drive Simulator Environment Installation/Track1_Complete/Track1_TwoCar_Sim/Track1_TwoCar_Sim.x86_64" > /tmp/track1_twocar_sim.log 2>&1 &
 PIDS+=($!)
 sleep 6
 

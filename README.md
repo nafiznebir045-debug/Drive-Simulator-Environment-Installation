@@ -1,6 +1,6 @@
 # Autonomous Racing Final Project — Track 1 (`Track1_F1Tenth`)
 
-- **Student:** Rahman Muhammad Masiur
+- **Student:** NEBIR (Nevir Nafiz Molla)
 - **Course:** Autonomous Vehicle (01분반) — Final Project
 - **Assigned Track:** Group 1 — `Track1_F1Tenth.fbx`
 - **Simulator & Stack:** AutoDRIVE Simulator (F1TENTH, Unity `2022.3.52f1` custom Track 1 build) + ROS 2 Humble
@@ -16,7 +16,7 @@ final_project/
 ├── path_planning/      # Wall-clearance Dijkstra global path planner
 ├── path_smoothing/     # PCHIP spline path smoother
 ├── waypoints/          # Raw Dijkstra (raw_path.csv) and smoothed PCHIP (smoothed_path.csv) paths
-├── controller/         # Individual Pure Pursuit + PID lap controller (rahman_lap_controller.py)
+├── controller/         # Individual Pure Pursuit + PID lap controller (nebir_lap_controller.py)
 ├── scripts/            # Latched path player, test/rosbag runner, video renderer & visualizer
 ├── videos/             # Recorded lap-timing videos (Test 1: 10 laps, Test 2: Fastest lap)
 ├── docs/               # Trajectory comparison & verification plots
@@ -61,9 +61,9 @@ final_project/
 
 ## 4. Individual Trajectory Tracking Controller — Pure Pursuit + PID
 
-- **Code:** [`controller/rahman_lap_controller.py`](controller/rahman_lap_controller.py), [`scripts/path_player.py`](scripts/path_player.py)
+- **Code:** [`controller/nebir_lap_controller.py`](controller/nebir_lap_controller.py), [`scripts/path_player.py`](scripts/path_player.py)
 - **Explanation:**
-  - **Latched Path Delivery:** `path_player.py` publishes `/planned_path` once with `TRANSIENT_LOCAL` QoS; `rahman_lap_controller.py` subscribes to it and tracks progress using a **forward-only sliding search window** (`search_window = 40`).
+  - **Latched Path Delivery:** `path_player.py` publishes `/planned_path` once with `TRANSIENT_LOCAL` QoS; `nebir_lap_controller.py` subscribes to it and tracks progress using a **forward-only sliding search window** (`search_window = 40`).
   - **Lateral Control (Adaptive Pure Pursuit):** Computes look-ahead distance linearly scaled with vehicle speed (`lookahead ∈ [lookahead_min, lookahead_max]`), interpolates the exact look-ahead goal point on the PCHIP path, transforms it into the vehicle frame, and computes Ackermann steering `δ = atan(L * 2 * y_local / l_d^2)`. Includes a gentle LiDAR side-clearance guard (`< 0.28 m`).
   - **Longitudinal Control (Curvature-Preview + PI Speed Control):** Previews upcoming path curvature over `~1.8 m` ahead to compute a curvature-aware target speed `v_target = base_speed / (1 + 0.85 * κ_eff)`, then tracks `v_target` via feedforward + PI throttle control with 50 Hz kinematic dead-reckoning between IPS updates.
   - **Automatic Lap Timing:** Detects final-to-first waypoint index wraps (`398 -> 0`) after crossing the start/finish line, logs each lap time and the fastest lap time, and brakes cleanly to a stop upon reaching `target_laps`.

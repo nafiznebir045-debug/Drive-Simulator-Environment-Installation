@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Individual Trajectory Tracking Controller (Pure Pursuit + LiDAR Safety + PID Speed)
-Author: Rahman Muhammad Masiur
+Author: NEBIR (Nevir Nafiz Molla)
 Course: Autonomous Driving Final Project (Track 1)
 
 Subscribes to /planned_path (published once with TRANSIENT_LOCAL QoS by path_player.py,
@@ -44,9 +44,9 @@ def _strip_duplicate_end(pts: np.ndarray) -> np.ndarray:
     return pts
 
 
-class RahmanLapController(Node):
+class NebirLapController(Node):
     def __init__(self, mode: str = 'stability', target_laps: int = 1):
-        super().__init__('rahman_lap_controller')
+        super().__init__('nebir_lap_controller')
         self.mode = mode
         self.target_laps = target_laps
         self.done = False
@@ -147,7 +147,7 @@ class RahmanLapController(Node):
 
         self.timer = self.create_timer(0.02, self._control_loop)
         self.get_logger().info(
-            f'RahmanLapController started in [{self.mode}] mode '
+            f'NebirLapController started in [{self.mode}] mode '
             f'(target={self.target_laps} laps, speed={self.min_speed:.2f}-{self.base_speed:.2f} m/s, '
             f'lookahead={self.lookahead_min:.2f}-{self.lookahead_max:.2f} m)'
         )
@@ -527,7 +527,7 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'stability'
     laps = int(sys.argv[2]) if len(sys.argv) > 2 else (1 if mode == 'stability' else 3)
     rclpy.init()
-    node = RahmanLapController(mode=mode, target_laps=laps)
+    node = NebirLapController(mode=mode, target_laps=laps)
     try:
         while rclpy.ok() and not node.done:
             rclpy.spin_once(node, timeout_sec=0.05)
