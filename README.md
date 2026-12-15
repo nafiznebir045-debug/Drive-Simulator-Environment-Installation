@@ -18,9 +18,10 @@ final_project/
 ├── waypoints/          # Raw Dijkstra (raw_path.csv) and smoothed PCHIP (smoothed_path.csv) paths
 ├── controller/         # Individual Pure Pursuit + PID lap controller (nebir_lap_controller.py)
 ├── scripts/            # Latched path player, test/rosbag runner, video renderer & visualizer
-├── videos/             # Recorded lap-timing videos (Test 1: 10 laps, Test 2: Fastest lap)
+├── videos/             # Recorded lap-timing & planning/smoothing videos
 ├── docs/               # Trajectory comparison & verification plots
-└── rosbags/            # Recorded ROS 2 bags (Test 1 & Test 2)
+├── rosbags/            # Recorded ROS 2 bags (Test 1, Test 2 & Two-Car Race)
+└── rosbags_csv/        # Exported CSV telemetry from rosbags (ips, imu, steering, throttle)
 ```
 
 ---
