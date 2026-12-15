@@ -1,2 +1,0 @@
-timestamp_ns,topic,type
-1797203731381662698,/planned_path,nav_msgs/msg/Path

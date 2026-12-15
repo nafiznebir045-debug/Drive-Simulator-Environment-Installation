@@ -90,16 +90,6 @@ final_project/
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Time (s)** | **42.580** | 42.920 | 42.880 | 42.760 | 42.820 | 42.760 | 42.600 | 42.640 | 42.600 | 42.820 |
 
-### Test 2 — Fastest Lap (`fast` profile)
-- **Video:** [`videos/test2_fastest_lap.webm`](videos/test2_fastest_lap.webm)
-- **Rosbag:** `rosbags/fast_20261213_185711`
-- **Collisions:** **0**
-- **Fastest Lap (Test 2):** **`32.120 s`** (Lap 1)
-
-| Lap | 1 | 2 | 3 |
-| :---: | :---: | :---: | :---: |
-| **Time (s)** | **32.120** | 32.400 | 32.160 |
-
 ### Bonus — One-Simulator Two-Car Race & Collision-Free Overtaking (10 Solo + 10 Race Laps)
 - **Code:** [`bridge/two_car_bridge.py`](bridge/two_car_bridge.py), [`controller/two_car_race_controller.py`](controller/two_car_race_controller.py), [`scripts/runtrack1_race.sh`](scripts/runtrack1_race.sh)
 - **Video:** [`videos/two_car_overtaking_10laps.webm`](videos/two_car_overtaking_10laps.webm)
@@ -150,7 +140,6 @@ runtrack1_race
 | Test / Car | Lap Time | Average Speed (`m/s`) | Average Speed (`km/h`) | Net Closed-Lap Velocity |
 | :--- | :---: | :---: | :---: | :---: |
 | **Test 1 — Solo (`stability`, 10-lap avg)** | `42.74 s` | `1.08 m/s` | `3.89 km/h` | `0.00 m/s` (closed loop) |
-| **Test 2 — Solo (`fast`, best lap)** | `32.12 s` | `1.44 m/s` | `5.18 km/h` | `0.00 m/s` (closed loop) |
 | **Two-Car Race — Car 1 (best lap)** | `28.24 s` | `1.64 m/s` | `5.89 km/h` | `0.00 m/s` (closed loop) |
 | **Two-Car Race — Car 2 (best lap)** | `26.10 s` | `1.77 m/s` | `6.38 km/h` | `0.00 m/s` (closed loop) |
 
