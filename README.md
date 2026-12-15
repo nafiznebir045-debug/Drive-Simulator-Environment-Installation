@@ -153,3 +153,10 @@ runtrack1_race
 | **Test 2 — Solo (`fast`, best lap)** | `32.12 s` | `1.44 m/s` | `5.18 km/h` | `0.00 m/s` (closed loop) |
 | **Two-Car Race — Car 1 (best lap)** | `28.24 s` | `1.64 m/s` | `5.89 km/h` | `0.00 m/s` (closed loop) |
 | **Two-Car Race — Car 2 (best lap)** | `26.10 s` | `1.77 m/s` | `6.38 km/h` | `0.00 m/s` (closed loop) |
+
+
+---
+
+## 8. YouTube Demo Video
+
+- **Full Project Video:** https://youtu.be/PiRFI_mhBcQ
