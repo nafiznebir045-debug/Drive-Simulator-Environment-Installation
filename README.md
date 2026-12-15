@@ -141,3 +141,15 @@ runtrack1 fast
 ```bash
 runtrack1_race
 ```
+
+
+---
+
+## 7. Average Speed & Velocity Summary (`Track1_F1Tenth` = `46.23 m`)
+
+| Test / Car | Lap Time | Average Speed (`m/s`) | Average Speed (`km/h`) | Net Closed-Lap Velocity |
+| :--- | :---: | :---: | :---: | :---: |
+| **Test 1 — Solo (`stability`, 10-lap avg)** | `42.74 s` | `1.08 m/s` | `3.89 km/h` | `0.00 m/s` (closed loop) |
+| **Test 2 — Solo (`fast`, best lap)** | `32.12 s` | `1.44 m/s` | `5.18 km/h` | `0.00 m/s` (closed loop) |
+| **Two-Car Race — Car 1 (best lap)** | `28.24 s` | `1.64 m/s` | `5.89 km/h` | `0.00 m/s` (closed loop) |
+| **Two-Car Race — Car 2 (best lap)** | `26.10 s` | `1.77 m/s` | `6.38 km/h` | `0.00 m/s` (closed loop) |
