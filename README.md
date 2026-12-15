@@ -34,6 +34,8 @@ final_project/
   - `tf_bridge.py` bridges AutoDRIVE's `/autodrive/f1tenth_1/ips` (position) and `/autodrive/f1tenth_1/imu` (orientation) into the ROS 2 `odom -> base_link` transform while `slam_toolbox` (`async_slam_toolbox_node`) fuses `/autodrive/f1tenth_1/lidar` scans into a 2D occupancy grid.
   - To guarantee zero scan-matching drift on Track 1's tight hairpins, we also rasterized the exact `Barreras_Collider` mesh from `Track1_F1Tenth.fbx` at `0.05 m/cell` into `Track1_Exact.pgm` / `.yaml` (aligned in ROS coordinates: `ros_x = unity_z`, `ros_y = -unity_x`).
 
+![Track 1 SLAM Map (RViz)](maps/Track1_SLAM_RViz.png)
+
 ---
 
 ## 2. Global Path Planning — Dijkstra
