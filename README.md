@@ -1,6 +1,6 @@
 # Autonomous Racing Final Project — Track 1 (`Track1_F1Tenth`)
 
-- **Student:** NEBIR (Nevir Nafiz Molla)
+- **Student:** NEBIR NAFIZ MOLLAH (20251576)
 - **Course:** Autonomous Vehicle (01분반) — Final Project
 - **Assigned Track:** Group 1 — `Track1_F1Tenth.fbx`
 - **Simulator & Stack:** AutoDRIVE Simulator (F1TENTH, Unity `2022.3.52f1` custom Track 1 build) + ROS 2 Humble
