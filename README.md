@@ -56,7 +56,7 @@ final_project/
   - Parameterizes the path by cumulative arc length `s` and applies **Piecewise Cubic Hermite Interpolating Polynomial (`scipy.interpolate.PchipInterpolator`)** to produce a `C1`-continuous, overshoot-free racing line.
   - Unlike cubic splines, PCHIP preserves monotonicity and never overshoots into track walls on sharp hairpins.
 
-![Track 1 Trajectory Comparison](docs/trajectory_comparison.png)
+![Track 1 SLAM Map (RViz)](maps/Track1_SLAM_RViz.png)
 
 ---
 
