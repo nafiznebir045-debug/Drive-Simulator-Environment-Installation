@@ -29,7 +29,7 @@ ros2 bag record -o "$BAG_DIR" \
     /planned_path &
 BAG_PID=$!
 
-python3 "$PROJECT_DIR/scripts/path_player.py" &
+python3 "$PROJECT_DIR/controller/path_player.py" &
 PLAYER_PID=$!
 
 trap "kill $PLAYER_PID $BAG_PID 2>/dev/null || true" EXIT
